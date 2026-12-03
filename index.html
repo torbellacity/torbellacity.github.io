@@ -105,7 +105,7 @@ a{color:inherit}
 .t2 .poli1{left:10vw;height:clamp(170px,38vh,360px);width:auto}
 .t2 .poli2{right:8vw;height:clamp(170px,38vh,360px);width:auto;transform:scaleX(-1)}
 .chiodi{position:absolute;left:12vw;right:12vw;bottom:2%;height:12px;z-index:2;background:repeating-linear-gradient(90deg,#c9ced8 0 6px,transparent 6px 16px);clip-path:polygon(0 100%,0 40%,100% 40%,100% 100%);filter:drop-shadow(0 0 6px rgba(255,255,255,.4))}
-.t3 .colosseo{position:absolute;left:50%;bottom:16%;width:min(1100px,120vw);transform:translateX(-50%);z-index:1;opacity:.78;filter:saturate(.7) brightness(.62) hue-rotate(-12deg)}
+.t3 .colosseo{position:absolute;left:50%;bottom:16%;width:min(1100px,120vw);transform:translateX(-50%);z-index:1;opacity:.9;filter:saturate(.85) brightness(.72)}
 .t3 .eli{position:absolute;right:8vw;top:8vh;width:clamp(220px,32vw,500px);z-index:3}
 .faro{position:absolute;right:calc(8vw + clamp(220px,32vw,500px) * .42);top:calc(8vh + clamp(220px,32vw,500px) * .17);width:clamp(180px,28vw,440px);height:80vh;z-index:2;transform-origin:50% 0;
   background:linear-gradient(180deg,rgba(255,250,220,.55),rgba(255,250,220,.08) 85%,transparent);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
@@ -176,6 +176,10 @@ a{color:inherit}
 .play:hover{transform:translateY(-3px)}
 .play:hover::after{transform:translateX(120%)}
 .play:active{transform:translateY(0) scale(.98)}
+.presto{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:1.6rem auto 0;padding:14px 22px;border:1px dashed #ff2d9b77;border-radius:16px;background:var(--card)}
+.presto em{font-style:normal;font-family:var(--disp);font-size:.62rem;letter-spacing:.14em;color:#fff;background:linear-gradient(90deg,var(--rosso),var(--magenta),var(--blu));border-radius:6px;padding:3px 8px;margin-bottom:4px}
+.presto b{font-weight:800;color:#fff}
+.presto span{font-size:.9rem;color:#cdb8e6}
 .gratis{margin-top:1rem;font-weight:700;color:#cdb8e6;font-size:.95rem}
 
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:2.4rem;text-align:left}
@@ -315,7 +319,7 @@ footer p + p{margin-top:.4rem;opacity:.8}
   <div class="sirene" id="sireneIntro"><i class="r"></i><i class="b"></i></div>
   <div class="logo" id="logo"><img src="img/logo.webp" alt="Torbellamonaca" width="900" height="901"></div>
   <p class="motto" id="motto"><span>Aò, lassa perde er divano.</span></p>
-  <img id="peppaIntro" class="ombra" src="img/peppa.webp" alt="Sora Peppa col mattarello" width="490" height="900">
+  <img id="peppaIntro" class="ombra" src="img/peppa.webp" alt="Sora Peppa col mattarello" width="576" height="1000">
   <div class="beat" id="beatPeppa">
     <div class="k">SORA PEPPA · NONNA DE TORBELLA</div>
     <h2>Ha preso er mattarello.<br>Mo' Roma è sua.</h2>
@@ -333,15 +337,15 @@ footer p + p{margin-top:.4rem;opacity:.8}
     <article class="tappa t1">
       <div class="fondale" id="fondale1"></div>
       <div class="testo"><div class="num" data-stelle="2"></div><h3>Er Raccordo</h3><p>Cinquecento, Vespa, moto da corsa. Er traffico se scansa, le volanti no.</p></div>
-      <div class="mezzi"><img class="volante" data-speed="-10" src="img/volante.webp" alt="Volante della polizia" width="1100" height="395"><img class="cinquecento" data-speed="14" src="img/cinquecento.webp" alt="Cinquecento rossa" width="1100" height="504"></div>
+      <div class="mezzi"><img class="volante" data-speed="-10" src="img/volante.webp" alt="Volante della polizia" width="1100" height="400"><img class="cinquecento" data-speed="14" src="img/cinquecento.webp" alt="Cinquecento rossa" width="1100" height="491"></div>
     </article>
     <article class="tappa t2">
       <div class="fondale" id="fondale2"></div>
       <div class="testo"><div class="num" data-stelle="3"></div><h3>Posti de blocco</h3><p>Volanti de traverso e chiodi pe' le gomme. L'Officina te rimette in strada, se ce arivi.</p></div>
-      <div class="mezzi"><div class="chiodi"></div><img class="poli1" data-speed="-8" src="img/poliziotto.webp" alt="Poliziotto" width="354" height="900"><img class="supervolante" data-speed="6" src="img/supervolante.webp" alt="Supercar della polizia" width="1100" height="334"><img class="poli2" data-speed="12" src="img/poliziotto.webp" alt="" width="354" height="900"></div>
+      <div class="mezzi"><div class="chiodi"></div><img class="poli1" data-speed="-8" src="img/poliziotto.webp" alt="Poliziotto" width="354" height="900"><img class="supervolante" data-speed="6" src="img/supervolante.webp" alt="Supercar della polizia" width="1100" height="337"><img class="poli2" data-speed="12" src="img/poliziotto.webp" alt="" width="354" height="900"></div>
     </article>
     <article class="tappa t3">
-      <img class="colosseo" src="img/colosseo.webp" alt="Er Colosseo" width="1081" height="746">
+      <img class="colosseo" src="img/colosseo.webp" alt="Er Colosseo" width="1100" height="690">
       <div class="faro" id="faro"></div>
       <img class="eli" id="eli" src="img/elicottero.webp" alt="Elicottero della polizia" width="1100" height="329">
       <div class="testo"><div class="num" data-stelle="4"></div><h3>Er Centro Storico</h3><p>L'elicottero cor faro te cerca pure tra li sampietrini. Nasconnite, o cambia vestito.</p></div>
@@ -380,7 +384,7 @@ footer p + p{margin-top:.4rem;opacity:.8}
   <div class="sole" id="sole"></div>
   <div class="roma" id="roma"></div>
   <div class="sirene" id="sireneAlba"><i class="r"></i><i class="b"></i></div>
-  <img id="blindato" class="ombra" src="img/blindato.webp" alt="Blindato della polizia" width="1024" height="758">
+  <img id="blindato" class="ombra" src="img/blindato.webp" alt="Blindato della polizia" width="1100" height="741">
   <div class="beat" id="beatSei">
     <div class="k">SEI STELLE</div>
     <h2>Pe' 'na nonna in ciabatte,<br>s'è mosso er blindato.</h2>
@@ -407,6 +411,7 @@ footer p + p{margin-top:.4rem;opacity:.8}
       <a class="play" href="https://play.google.com/store/apps/details?id=it.torbellamonaca.game" rel="noopener"><img src="img/googleplay.png" alt="Scarica Torbellamonaca su Google Play" width="524" height="158"></a>
       <p class="gratis">Niente pubblicità, niente acquisti, niente account.</p>
     </div>
+    <div class="presto" id="iphone"><em>IN ARRIVO</em><b>Torbellamonaca su iPhone</b><span>Prossimamente pure sull'App Store.</span></div>
     <div class="feat">
       <div><h3>Missioni der quartiere</h3><p>Dar Cornetto de Sora Rita ar Colpo Grosso, co' le telefonate dei contatti e RIPROVA quanno va male.</p></div>
       <div><h3>Macchine, moto e cielo</h3><p>Cinquecento, Vespa, taxi e moto da corsa. Poi l'aeroporti de Centocelle e Ciampino, co' elicotteri, aerei e paracadute.</p></div>
