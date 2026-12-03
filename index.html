@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torbellamonaca — Sora Peppa cor mattarello</title>
+<meta name="description" content="Torbellamonaca: Roma a mondo aperto, tutta in romanesco. Sei Sora Peppa, nonna de Torbella cor mattarello. Gratis su Android, senza pubblicità e senza account.">
+<meta name="theme-color" content="#07050d">
+<meta property="og:title" content="Torbellamonaca — Sora Peppa cor mattarello">
+<meta property="og:description" content="Lassa perde er divano: Sora Peppa ha preso er mattarello. Gratis su Google Play.">
+<meta property="og:image" content="https://torbellacity.github.io/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icona-192.png">
+<link rel="apple-touch-icon" href="img/icona-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --notte:#07050d; --viola:#1a0d2e; --viola2:#2b1247; --magenta:#ff2d9b; --rosa:#ff7ac4;
+  --rosso:#ff2a3c; --blu:#2a6bff; --ciano:#59d6ff; --tramonto:#ffb347; --bianco:#fff; --testo:#f3e8ff;
+  --card:#120a1f; --bordo:#ff2d9b40; --ease-out:cubic-bezier(.16,1,.3,1);
+  --disp:'Bungee', Impact, sans-serif; --ui:'Rubik', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--notte)}
+body{background:var(--notte);color:var(--testo);font-family:var(--ui);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+
+/* ---------- header ---------- */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,3vw,32px);pointer-events:none}
+.site-header::before{content:"";position:absolute;inset:0 0 auto 0;height:175%;z-index:-1;background:linear-gradient(to bottom,rgba(5,3,10,.72),rgba(5,3,10,0))}
+.site-header > *{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-size:.95rem;letter-spacing:.04em;color:#fff;text-shadow:0 1px 22px rgba(0,0,0,.6)}
+.brand img{width:40px;height:40px;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
+.ricercata{flex:1;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.stelle{display:flex;gap:clamp(3px,.8vw,7px)}
+.stelle svg{width:clamp(15px,2.2vw,21px);height:auto;fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.4);stroke-width:1.2;transition:fill .25s,stroke .25s,filter .25s,transform .25s}
+.stelle svg.on{fill:#fff;stroke:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.85));transform:scale(1.08)}
+.stelle.max svg.on{animation:stellaMax 1.2s ease-in-out infinite}
+.stelle.max svg.on:nth-child(even){animation-delay:-.6s}
+@keyframes stellaMax{0%,100%{fill:#ff6a78;filter:drop-shadow(0 0 8px var(--rosso))}50%{fill:#8fb4ff;filter:drop-shadow(0 0 8px var(--blu))}}
+.ricercata span{font-family:var(--disp);font-size:.66rem;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cta-mini{font-weight:800;font-size:.88rem;text-decoration:none;color:#fff;background:linear-gradient(180deg,#ff58b2,var(--magenta));padding:8px 18px;border-radius:999px;box-shadow:0 2px 18px #ff2d9b77;white-space:nowrap}
+@media(max-width:640px){.brand span{display:none}.ricercata{max-width:190px}}
+
+/* ---------- film: comuni ---------- */
+.scene{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--notte)}
+.layer{position:absolute;inset:0}
+.cielo-notte{background:linear-gradient(180deg,#05030b 0%,#140829 38%,#2b0f45 68%,#4a1650 86%,#5e1d4c 100%)}
+.astri{position:absolute;inset:0 0 40% 0}
+.astri i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
+.sirene{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.0;will-change:opacity}
+.sirene i{position:absolute;top:-35vmax;width:90vmax;height:90vmax;border-radius:50%;will-change:opacity}
+.sirene .r{left:-45vmax;background:radial-gradient(circle,rgba(255,42,60,.85),rgba(255,42,60,.25) 38%,transparent 64%);animation:sirR 1.1s ease-in-out infinite}
+.sirene .b{right:-45vmax;background:radial-gradient(circle,rgba(42,107,255,.9),rgba(42,107,255,.25) 38%,transparent 64%);animation:sirB 1.1s ease-in-out infinite}
+@keyframes sirR{0%,100%{opacity:1}50%{opacity:.08}}
+@keyframes sirB{0%,100%{opacity:.08}50%{opacity:1}}
+.citta{position:absolute;left:-4vw;right:-4vw;bottom:0;height:52%;transform-origin:50% 100%}
+.citta svg{width:100%;height:100%;display:block}
+.strada{position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(180deg,#1b1024,#0b0712);box-shadow:0 -1px 0 #ff2d9b55}
+.strada::after{content:"";position:absolute;left:0;right:0;top:44%;height:5px;background:repeating-linear-gradient(90deg,rgba(255,240,220,.55) 0 60px,transparent 60px 130px)}
+
+.beat{position:absolute;left:0;right:0;text-align:center;z-index:7;padding:0 18px;opacity:0}
+.beat::before{content:"";position:absolute;z-index:-1;inset:-60% 4%;background:radial-gradient(50% 50% at 50% 50%,rgba(6,3,12,.72),rgba(6,3,12,.35) 50%,transparent 76%)}
+.k{font-family:var(--disp);letter-spacing:.16em;font-size:clamp(.7rem,1.5vw,.95rem);color:var(--rosa)}
+.beat h2{font-family:var(--disp);font-weight:400;font-size:clamp(1.7rem,5vw,4rem);line-height:1.05;color:#fff;text-shadow:0 3px 0 #7a0f4b,0 6px 34px rgba(0,0,0,.65);margin-top:.3em}
+.beat .n{margin:.7em auto 0;max-width:36ch;font-weight:700;font-size:clamp(.95rem,1.9vw,1.2rem);color:#ffe3f3;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.ombra{filter:drop-shadow(0 18px 16px rgba(0,0,0,.55));will-change:transform}
+
+/* ---------- INTRO ---------- */
+#intro .logo{position:absolute;left:50%;top:12vh;width:min(58vh,80vw);transform:translateX(-50%);z-index:6;filter:drop-shadow(0 0 40px rgba(255,45,155,.45)) drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+#intro .logo img{width:100%;height:auto}
+#intro .motto span{display:inline-block}
+#intro .motto{position:absolute;left:0;right:0;top:calc(12vh + min(58vh,80vw) + 2vh);text-align:center;z-index:6;font-weight:800;font-size:clamp(1.05rem,2.6vw,1.55rem);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+#peppaIntro{position:absolute;left:50%;bottom:0;height:min(62vh,660px);width:auto;max-width:none;transform:translateX(-50%);z-index:4}
+#intro .beat{top:13vh}
+.testimone{position:absolute;right:clamp(4px,5vw,90px);bottom:2vh;z-index:4;display:flex;flex-direction:column;align-items:flex-end}
+.testimone img{height:clamp(170px,40vh,420px);width:auto}
+.fumetto{position:relative;margin-bottom:12px;max-width:min(260px,46vw);background:#fff;color:#1a0d2e;font-weight:800;font-size:clamp(.82rem,1.6vw,1rem);line-height:1.25;padding:10px 14px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.fumetto::after{content:"";position:absolute;right:28%;bottom:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+.fumetto b{color:var(--rosso)}
+
+/* ---------- LA FUGA (corsa orizzontale) ---------- */
+#fuga{position:relative;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(180deg,#07040e 0%,#1c0a33 45%,#3d1449 78%,#5a1c4a 100%)}
+.track{position:absolute;top:0;left:0;height:100%;display:flex;width:max-content;will-change:transform}
+.tappa{position:relative;width:100vw;height:100%;flex:none}
+.tappa .fondale{position:absolute;left:-8vw;right:-8vw;bottom:22%;height:50%;opacity:.95}
+.tappa .fondale svg{width:100%;height:100%;display:block}
+.tappa .testo{position:absolute;top:14vh;left:clamp(18px,7vw,110px);right:clamp(18px,7vw,110px);z-index:4}
+.tappa .num{display:flex;gap:6px;margin-bottom:.4em}
+.tappa .num svg{width:clamp(22px,3vw,36px);height:auto;fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.7))}
+.tappa h3{font-family:var(--disp);font-weight:400;font-size:clamp(1.8rem,5vw,4.2rem);line-height:1;color:#fff;text-shadow:0 3px 0 #7a0f4b,0 8px 30px rgba(0,0,0,.6)}
+.tappa p{max-width:32ch;margin-top:.6em;font-weight:700;font-size:clamp(1rem,1.9vw,1.25rem);color:#ffe3f3;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.asfalto{position:absolute;left:0;right:0;bottom:0;height:22%;z-index:1;background:linear-gradient(180deg,#221430,#0d0814)}
+.asfalto::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(180deg,#8a8f9e,#3a3d48);box-shadow:0 -3px 0 #ff2d9b33}
+.asfalto::after{content:"";position:absolute;left:0;right:0;top:48%;height:6px;background:repeating-linear-gradient(90deg,rgba(255,240,215,.6) 0 80px,transparent 80px 170px)}
+.mezzi{position:absolute;left:0;right:0;bottom:8%;height:40%;z-index:3}
+.mezzi img{position:absolute;bottom:0;height:auto;will-change:transform}
+.t1 .cinquecento{right:6vw;width:clamp(210px,30vw,480px)}
+.t1 .volante{left:4vw;width:clamp(240px,36vw,580px)}
+.t1 .peppa{right:calc(6vw + clamp(210px,30vw,480px) * .36);bottom:clamp(64px,10vw,150px);height:clamp(110px,22vh,220px);width:auto;display:none}
+.t2 .supervolante{left:24vw;width:clamp(260px,40vw,640px);bottom:6%}
+.t2 .poli1{left:10vw;height:clamp(170px,38vh,360px);width:auto}
+.t2 .poli2{right:8vw;height:clamp(170px,38vh,360px);width:auto;transform:scaleX(-1)}
+.chiodi{position:absolute;left:12vw;right:12vw;bottom:2%;height:12px;z-index:2;background:repeating-linear-gradient(90deg,#c9ced8 0 6px,transparent 6px 16px);clip-path:polygon(0 100%,0 40%,100% 40%,100% 100%);filter:drop-shadow(0 0 6px rgba(255,255,255,.4))}
+.t3 .colosseo{position:absolute;left:50%;bottom:16%;width:min(1100px,120vw);transform:translateX(-50%);z-index:1;opacity:.78;filter:saturate(.7) brightness(.62) hue-rotate(-12deg)}
+.t3 .eli{position:absolute;right:8vw;top:8vh;width:clamp(220px,32vw,500px);z-index:3}
+.faro{position:absolute;right:calc(8vw + clamp(220px,32vw,500px) * .42);top:calc(8vh + clamp(220px,32vw,500px) * .17);width:clamp(180px,28vw,440px);height:80vh;z-index:2;transform-origin:50% 0;
+  background:linear-gradient(180deg,rgba(255,250,220,.55),rgba(255,250,220,.08) 85%,transparent);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+.t3 .peppa{position:absolute;left:12vw;bottom:6%;height:clamp(170px,36vh,360px);width:auto;z-index:4}
+
+/* ---------- STADIO ---------- */
+#stadio{background:radial-gradient(120% 80% at 50% 0%,#2a1446 0%,#130824 45%,#07050d 100%)}
+#stadio .impianto{position:absolute;left:50%;bottom:10%;width:min(1200px,130vw);transform:translateX(-50%);opacity:.32;filter:brightness(.7) saturate(.4)}
+.riflettore{position:absolute;top:-10vh;width:30vw;height:90vh;background:linear-gradient(180deg,rgba(220,235,255,.35),transparent 80%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+.riflettore.sx{left:4vw;transform:rotate(-16deg)}
+.riflettore.dx{right:4vw;transform:rotate(16deg)}
+.fumo{position:absolute;bottom:4vh;width:60vw;height:60vh;border-radius:50%;opacity:0;will-change:opacity}
+.fumo.gr{left:-14vw;background:radial-gradient(circle,rgba(255,170,40,.6),rgba(200,20,40,.45) 45%,transparent 70%)}
+.fumo.bc{right:-14vw;background:radial-gradient(circle,rgba(160,210,255,.6),rgba(60,120,255,.45) 45%,transparent 70%)}
+.curva{position:absolute;bottom:2vh;display:flex;align-items:flex-end;z-index:3}
+.curva img{height:clamp(160px,38vh,400px);width:auto;margin:0 -1.2vw}
+.curva img:nth-child(2){height:clamp(140px,33vh,350px)}
+.curva img:nth-child(3){height:clamp(125px,29vh,310px)}
+.curva.gr{left:1vw}
+.curva.bc{right:1vw;flex-direction:row-reverse}
+.cordone{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);display:flex;align-items:flex-end;z-index:4}
+.cordone img{height:clamp(150px,34vh,360px);width:auto;margin:0 -1.4vw}
+.cordone .cane{height:clamp(70px,14vh,150px);margin-left:1vw}
+#peppaStadio{position:absolute;left:50%;bottom:16vh;height:clamp(200px,48vh,520px);width:auto;transform:translateX(-50%);z-index:6}
+.botto{position:absolute;left:50%;bottom:20vh;width:70vmin;height:70vmin;transform:translate(-50%,30%);border-radius:50%;z-index:5;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,122,196,.55) 25%,rgba(255,45,155,.15) 50%,transparent 68%)}
+#stadio .beat{top:12vh}
+.rm #beatStadio{display:none}
+
+/* ---------- BLINDATO e ALBA ---------- */
+#alba .cielo-alba{opacity:0;background:linear-gradient(180deg,#1b0a3a 0%,#5a1a6e 28%,#c42a86 52%,#ff6a6a 70%,#ffb347 86%,#ffe0a0 100%)}
+.sole{position:absolute;left:50%;bottom:24%;width:min(56vh,70vw);aspect-ratio:1;transform:translate(-50%,40%);border-radius:50%;opacity:0;
+  background:linear-gradient(180deg,#fff3b0 0%,#ffb347 45%,#ff2d9b 100%);
+  -webkit-mask:linear-gradient(180deg,#000 52%,transparent 52% 56%,#000 56% 64%,transparent 64% 69%,#000 69% 76%,transparent 76% 82%,#000 82% 87%,transparent 87% 93%,#000 93%);
+          mask:linear-gradient(180deg,#000 52%,transparent 52% 56%,#000 56% 64%,transparent 64% 69%,#000 69% 76%,transparent 76% 82%,#000 82% 87%,transparent 87% 93%,#000 93%);
+  filter:drop-shadow(0 0 40px rgba(255,120,120,.6))}
+.roma{position:absolute;left:-4vw;right:-4vw;bottom:0;height:40%}
+.roma svg{width:100%;height:100%;display:block}
+#blindato{position:absolute;right:-70vw;bottom:4vh;width:clamp(300px,40vw,600px);z-index:4}
+#peppaAlba{position:absolute;left:50%;bottom:0;height:min(60vh,640px);width:auto;max-width:none;transform:translateX(-50%);z-index:5;filter:drop-shadow(0 0 30px rgba(255,180,120,.35)) drop-shadow(0 18px 16px rgba(0,0,0,.5))}
+#alba .beat{top:12vh}
+#alba .velo{position:absolute;inset:0;background:var(--notte);opacity:0;z-index:9;pointer-events:none}
+
+/* ---------- contenuto sotto il film ---------- */
+.section{position:relative;min-height:min(92vh,900px);display:flex;align-items:center;padding:clamp(70px,10vh,120px) clamp(18px,5vw,60px)}
+.wrap{width:100%;max-width:1100px;margin:0 auto}
+.section .wrap > *{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.section.in .wrap > *{opacity:1;transform:none}
+.section.in .wrap > *:nth-child(2){transition-delay:.09s}
+.section.in .wrap > *:nth-child(3){transition-delay:.18s}
+.section.in .wrap > *:nth-child(4){transition-delay:.27s}
+.section.in .wrap > *:nth-child(5){transition-delay:.36s}
+.kick{font-family:var(--disp);letter-spacing:.16em;font-size:.82rem;color:var(--rosa)}
+.big{font-family:var(--disp);font-weight:400;font-size:clamp(2.4rem,7.4vw,6rem);line-height:1;margin-top:.25em;color:#fff;text-shadow:0 4px 0 #7a0f4b,0 0 50px rgba(255,45,155,.35)}
+.lead{max-width:40ch;margin-top:1rem;font-size:clamp(1.05rem,2vw,1.3rem);font-weight:500;color:#eadcff}
+
+#scarica{background:linear-gradient(180deg,var(--notte),#12071f);text-align:center}
+#scarica .lead{margin-left:auto;margin-right:auto}
+.telefoni{display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,34px);margin-top:2.4rem}
+.telefoni img{width:min(250px,36vw);height:auto;border-radius:24px;border:3px solid #ff2d9baa;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(255,45,155,.22)}
+.telefoni img:first-child{transform:rotate(-4deg)}
+.telefoni img:last-child{transform:rotate(4deg) translateY(-14px)}
+.play{position:relative;display:inline-block;margin-top:2.4rem;border-radius:18px;overflow:hidden;isolation:isolate;
+  box-shadow:0 0 0 1px #ff2d9b88,0 10px 50px rgba(255,45,155,.45);transition:transform .25s var(--ease-out),box-shadow .25s;animation:bagliore 2.6s ease-in-out infinite}
+@keyframes bagliore{0%,100%{box-shadow:0 0 0 1px #ff2d9b88,0 10px 50px rgba(255,45,155,.4)}50%{box-shadow:0 0 0 1px #ff2d9b,0 12px 70px rgba(255,45,155,.65)}}
+.play img{width:min(320px,76vw);height:auto}
+.play::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease-out)}
+.play:hover{transform:translateY(-3px)}
+.play:hover::after{transform:translateX(120%)}
+.play:active{transform:translateY(0) scale(.98)}
+.gratis{margin-top:1rem;font-weight:700;color:#cdb8e6;font-size:.95rem}
+
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:2.4rem;text-align:left}
+.feat div{position:relative;background:var(--card);border:1px solid var(--bordo);border-radius:20px;padding:22px 22px 22px 22px;overflow:hidden}
+.feat div::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--rosso),var(--magenta),var(--blu))}
+.feat h3{font-family:var(--disp);font-weight:400;font-size:1.12rem;color:#fff;letter-spacing:.02em}
+.feat p{margin-top:.45rem;color:#d9c8ef}
+
+#numeri{background:#12071f}
+.numeri-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(16px,4vw,50px);align-items:center}
+.contatori{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:2.2rem}
+.contatori div{border-top:2px solid var(--bordo);padding-top:14px}
+.contatori b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(2.6rem,7vw,5.6rem);line-height:1;color:#fff;text-shadow:0 0 30px rgba(255,45,155,.5)}
+.contatori span{font-weight:700;letter-spacing:.04em;color:#d9c8ef}
+.suppli{width:clamp(110px,15vw,200px);height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5)) drop-shadow(0 0 30px rgba(255,179,71,.3));transform:rotate(-12deg)}
+
+#telefonino{background:linear-gradient(180deg,#12071f,#0b0615)}
+.tel-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,5vw,64px);align-items:center}
+.tel-figure{position:relative;display:flex;justify-content:center}
+.tel-figure img.p{height:clamp(300px,62vh,600px);width:auto;filter:drop-shadow(0 0 40px rgba(255,45,155,.3)) drop-shadow(0 20px 20px rgba(0,0,0,.5))}
+.tel-figure::before{content:"";position:absolute;left:50%;top:50%;width:90%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,45,155,.3),rgba(42,107,255,.12) 50%,transparent 70%);z-index:-1}
+.punti{list-style:none;margin-top:1.6rem;display:grid;gap:12px}
+.punti li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--bordo);border-radius:16px;padding:14px 16px}
+.punti li i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:1.1rem;background:linear-gradient(135deg,var(--magenta),var(--blu))}
+.punti b{display:block;font-weight:800;color:#fff}
+.punti span{display:block;color:#cdb8e6;font-size:.95rem}
+
+#social{min-height:min(72vh,640px);text-align:center;background:#0b0615}
+#social .lead{margin-left:auto;margin-right:auto}
+#social .badge{width:clamp(130px,18vw,190px);height:auto;margin:0 auto 1rem;filter:drop-shadow(0 0 30px rgba(255,45,155,.4))}
+.ig{display:inline-flex;align-items:center;gap:10px;margin-top:1.8rem;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:1.1rem;
+  color:#fff;background:#1d0f2e;border:1px solid #ff2d9b66;box-shadow:0 10px 40px rgba(182,42,168,.3);transition:transform .2s var(--ease-out)}
+.ig:hover{transform:translateY(-2px)}
+.ig-logo{width:34px;height:34px;flex:none}
+footer{text-align:center;font-size:.85rem;color:#a996c2;padding:30px 18px 44px;background:#0b0615}
+footer p + p{margin-top:.4rem;opacity:.8}
+
+@media(max-width:760px){
+  .contatori{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  .numeri-grid{grid-template-columns:1fr}
+  .suppli{margin:0 auto}
+  .feat{grid-template-columns:1fr}
+  .tel-grid{grid-template-columns:1fr}
+  .tel-figure img.p{height:min(46vh,380px)}
+  #peppaIntro{left:44%;height:min(60vh,520px)}
+  .testimone img{height:min(30vh,250px)}
+  .t1 .volante{left:-14vw;width:62vw}
+  .t1 .cinquecento{right:-4vw;width:54vw}
+  .t2 .supervolante{left:12vw;width:76vw;bottom:2%}
+  .t2 .poli1{left:-2vw;height:26vh}
+  .t2 .poli2{right:-2vw;height:26vh}
+  .faro{right:calc(-6vw + 64vw * .42);top:calc(36vh + 64vw * .17);width:46vw;height:50vh}
+  .t3 .peppa{left:6vw;height:30vh}
+  .t3 .colosseo{width:150vw;bottom:18%}
+  .curva img{height:26vh;margin:0 -5vw}
+  .curva img:nth-child(2){height:23vh}
+  .curva img:nth-child(3){display:none}
+  .cordone img{height:24vh;margin:0 -4vw}
+  .cordone .cane{height:10vh}
+  #peppaStadio{height:36vh;bottom:22vh}
+  #blindato{width:72vw}
+  #peppaAlba{height:min(50vh,440px)}
+  .t3 .eli{right:-6vw;width:64vw;top:36vh}
+}
+/* telefono in orizzontale */
+@media(max-height:520px) and (orientation:landscape){
+  #intro .logo{top:15vh;width:56vh;left:30%}
+  #intro .motto{top:auto;bottom:10vh;left:auto;right:52%;width:44%;font-size:1rem}
+  #peppaIntro{left:62%;height:74vh}
+  .testimone img{height:44vh}
+  .fumetto{max-width:200px;font-size:.78rem}
+  .beat h2{font-size:1.55rem}
+  .beat .n{font-size:.88rem}
+  #intro .beat,#stadio .beat,#alba .beat{top:13vh}
+  .tappa .testo{top:16vh;right:48%}
+  .tappa h3{font-size:1.6rem}
+  .tappa p{font-size:.9rem}
+  .tappa .num svg{width:20px}
+  .mezzi{left:40%}
+  .t1 .volante{left:0;width:30vw}
+  .t1 .cinquecento{right:2vw;width:24vw}
+  .t2 .supervolante{left:8vw;width:34vw}
+  .t2 .poli1{left:0;height:40vh}
+  .t2 .poli2{right:0;height:40vh}
+  .t3 .eli{right:3vw;top:6vh;width:30vw}
+  .faro{right:calc(3vw + 30vw * .42);top:calc(6vh + 30vw * .17);width:20vw}
+  .t3 .peppa{left:56vw;height:48vh}
+  .curva img{height:40vh}
+  .curva img:nth-child(2){height:36vh}
+  .curva img:nth-child(3){height:32vh}
+  .cordone img{height:38vh}
+  .cordone .cane{height:18vh}
+  #peppaStadio{height:52vh;bottom:8vh}
+  #blindato{width:34vw}
+  #stadio .impianto{width:90vw}
+  #peppaAlba{height:70vh}
+  .telefoni img{width:min(200px,24vw)}
+}
+
+/* ---------- movimento ridotto: pagina ferma e completa ---------- */
+.rm .beat,.rm .fumo{opacity:1}
+.rm .sirene{opacity:.5}
+.rm .sirene i{animation:none}
+.rm #intro .logo,.rm #intro .motto{display:none}
+.rm #fuga{height:auto}
+.rm .track{position:relative;flex-direction:column;width:100%}
+.rm .tappa{width:100%;height:100vh;height:100svh}
+.rm #stadio .botto{display:none}
+.rm #blindato{display:none}
+.rm #alba .cielo-alba,.rm .sole{opacity:1}
+.rm #alba #beatSei{display:none}
+.rm .play{animation:none}
+.jump .section .wrap > *{transition:none}
+.rm .stelle.max svg.on{animation:none}
+.rm .section .wrap > *{opacity:1;transform:none;transition:none}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Torbellamonaca, inizio pagina"><img src="img/icona-192.png" alt="" width="40" height="40"><span>TORBELLAMONACA</span></a>
+  <div class="ricercata" aria-hidden="true">
+    <div class="stelle" id="stelle"></div>
+    <span id="ricTxt">TUTTO TRANQUILLO</span>
+  </div>
+  <a class="cta-mini" href="#scarica">Scarica</a>
+</header>
+
+<main id="top">
+
+<!-- ===== INTRO: notte a Torbella ===== -->
+<section class="scene" id="intro" aria-label="Torbellamonaca">
+  <div class="layer cielo-notte"></div>
+  <div class="astri" id="astriIntro"></div>
+  <div class="citta" id="cittaIntro"></div>
+  <div class="strada"></div>
+  <div class="sirene" id="sireneIntro"><i class="r"></i><i class="b"></i></div>
+  <div class="logo" id="logo"><img src="img/logo.webp" alt="Torbellamonaca" width="900" height="901"></div>
+  <p class="motto" id="motto"><span>Aò, lassa perde er divano.</span></p>
+  <img id="peppaIntro" class="ombra" src="img/peppa.webp" alt="Sora Peppa col mattarello" width="490" height="900">
+  <div class="beat" id="beatPeppa">
+    <div class="k">SORA PEPPA · NONNA DE TORBELLA</div>
+    <h2>Ha preso er mattarello.<br>Mo' Roma è sua.</h2>
+  </div>
+  <div class="testimone" id="testimone">
+    <div class="fumetto" id="fumetto">Pronto, <b>113</b>? C'è 'na nonna che mena!</div>
+    <img src="img/testimone.webp" alt="Una passante al telefono" width="258" height="900" class="ombra">
+  </div>
+</section>
+
+<!-- ===== LA FUGA: tre tappe ===== -->
+<section id="fuga" aria-label="La fuga">
+  <div class="track" id="track">
+    <div class="asfalto"></div>
+    <article class="tappa t1">
+      <div class="fondale" id="fondale1"></div>
+      <div class="testo"><div class="num" data-stelle="2"></div><h3>Er Raccordo</h3><p>Cinquecento, Vespa, moto da corsa. Er traffico se scansa, le volanti no.</p></div>
+      <div class="mezzi"><img class="volante" data-speed="-10" src="img/volante.webp" alt="Volante della polizia" width="1100" height="395"><img class="cinquecento" data-speed="14" src="img/cinquecento.webp" alt="Cinquecento rossa" width="1100" height="504"></div>
+    </article>
+    <article class="tappa t2">
+      <div class="fondale" id="fondale2"></div>
+      <div class="testo"><div class="num" data-stelle="3"></div><h3>Posti de blocco</h3><p>Volanti de traverso e chiodi pe' le gomme. L'Officina te rimette in strada, se ce arivi.</p></div>
+      <div class="mezzi"><div class="chiodi"></div><img class="poli1" data-speed="-8" src="img/poliziotto.webp" alt="Poliziotto" width="354" height="900"><img class="supervolante" data-speed="6" src="img/supervolante.webp" alt="Supercar della polizia" width="1100" height="334"><img class="poli2" data-speed="12" src="img/poliziotto.webp" alt="" width="354" height="900"></div>
+    </article>
+    <article class="tappa t3">
+      <img class="colosseo" src="img/colosseo.webp" alt="Er Colosseo" width="1081" height="746">
+      <div class="faro" id="faro"></div>
+      <img class="eli" id="eli" src="img/elicottero.webp" alt="Elicottero della polizia" width="1100" height="329">
+      <div class="testo"><div class="num" data-stelle="4"></div><h3>Er Centro Storico</h3><p>L'elicottero cor faro te cerca pure tra li sampietrini. Nasconnite, o cambia vestito.</p></div>
+      <img class="peppa ombra" data-speed="10" src="img/peppa-corre.webp" alt="Sora Peppa che scappa" width="659" height="900">
+    </article>
+  </div>
+</section>
+
+<!-- ===== STADIO: curva contro curva ===== -->
+<section class="scene" id="stadio" aria-label="Er derby">
+  <img class="impianto" src="img/stadio.webp" alt="" width="1034" height="756">
+  <div class="riflettore sx"></div><div class="riflettore dx"></div>
+  <div class="fumo gr" id="fumoGr"></div><div class="fumo bc" id="fumoBc"></div>
+  <div class="sirene" id="sireneStadio"><i class="r"></i><i class="b"></i></div>
+  <div class="curva gr" id="curvaGr"><img src="img/ultras-gr.webp" alt="Ultras giallorosso" width="404" height="900"><img src="img/ultras-gr.webp" alt="" width="404" height="900"><img src="img/ultras-gr.webp" alt="" width="404" height="900"></div>
+  <div class="curva bc" id="curvaBc"><img src="img/ultras-bc.webp" alt="Ultras biancoceleste" width="373" height="900"><img src="img/ultras-bc.webp" alt="" width="373" height="900"><img src="img/ultras-bc.webp" alt="" width="373" height="900"></div>
+  <div class="cordone" id="cordone"><img src="img/cellerino.webp" alt="Cellerino" width="318" height="900"><img src="img/cellerino-corre.webp" alt="" width="312" height="900"><img src="img/cellerino.webp" alt="" width="318" height="900"><img class="cane" src="img/cane.webp" alt="Cane poliziotto" width="835" height="812"></div>
+  <div class="botto" id="botto"></div>
+  <img id="peppaStadio" class="ombra" src="img/peppa-vola.webp" alt="Sora Peppa al volo" width="603" height="900">
+  <div class="beat" id="beatStadio">
+    <div class="k">CINQUE STELLE · ER DERBY</div>
+    <h2>Curva contro curva.<br>In mezzo, lei.</h2>
+    <p class="n">Ultras, cellerini e cani poliziotto: a Torbella er derby se gioca pe' strada.</p>
+  </div>
+  <div class="beat" id="beatStadio2">
+    <div class="k">FINE PRIMO TEMPO</div>
+    <h2>Er mattarello<br>mette d'accordo tutti.</h2>
+  </div>
+</section>
+
+<!-- ===== BLINDATO, poi l'ALBA ===== -->
+<section class="scene" id="alba" aria-label="Sei stelle">
+  <div class="layer cielo-notte"></div>
+  <div class="layer cielo-alba" id="cieloAlba"></div>
+  <div class="astri" id="astriAlba"></div>
+  <div class="sole" id="sole"></div>
+  <div class="roma" id="roma"></div>
+  <div class="sirene" id="sireneAlba"><i class="r"></i><i class="b"></i></div>
+  <img id="blindato" class="ombra" src="img/blindato.webp" alt="Blindato della polizia" width="1024" height="758">
+  <div class="beat" id="beatSei">
+    <div class="k">SEI STELLE</div>
+    <h2>Pe' 'na nonna in ciabatte,<br>s'è mosso er blindato.</h2>
+  </div>
+  <img id="peppaAlba" src="img/peppa-mena.webp" alt="Sora Peppa, Regina de Roma" width="526" height="900">
+  <div class="beat" id="beatRegina">
+    <div class="k">QUATTRO FINALI</div>
+    <h2>Santa, boss o eroina.<br>Comunque Regina de Roma.</h2>
+  </div>
+  <div class="velo" id="velo"></div>
+</section>
+
+<!-- ===== CONTENUTO ===== -->
+<section class="section" id="scarica">
+  <div class="wrap">
+    <div class="kick">ANDROID · GRATIS</div>
+    <h2 class="big">Daje Sora Pè,<br>Roma t'aspetta.</h2>
+    <p class="lead">Dar Centro Storico cor Colosseo fino a Torbella, Giardinetti, Borghesiana e Tor Vergata: tutto attaccato, senza caricamenti, tutto in romanesco.</p>
+    <div class="telefoni" aria-label="Schermate di Torbellamonaca">
+      <img src="img/schermo1.webp" alt="Sora Peppa davanti al Colosseo" loading="lazy" width="540" height="960">
+      <img src="img/schermo2.webp" alt="Sora Peppa in moto nel Centro Storico" loading="lazy" width="540" height="960">
+    </div>
+    <div>
+      <a class="play" href="https://play.google.com/store/apps/details?id=it.torbellamonaca.game" rel="noopener"><img src="img/googleplay.png" alt="Scarica Torbellamonaca su Google Play" width="524" height="158"></a>
+      <p class="gratis">Niente pubblicità, niente acquisti, niente account.</p>
+    </div>
+    <div class="feat">
+      <div><h3>Missioni der quartiere</h3><p>Dar Cornetto de Sora Rita ar Colpo Grosso, co' le telefonate dei contatti e RIPROVA quanno va male.</p></div>
+      <div><h3>Macchine, moto e cielo</h3><p>Cinquecento, Vespa, taxi e moto da corsa. Poi l'aeroporti de Centocelle e Ciampino, co' elicotteri, aerei e paracadute.</p></div>
+      <div><h3>La polizia nun scherza</h3><p>Testimoni che chiamano, telecamere e identikit. Cambi vestiti, cappello o machina e nun te riconoscono più.</p></div>
+      <div><h3>Mattarello e dintorni</h3><p>Combo de mattarellate, carcio girato e pestone. Er resto se compra all'Armeria de Torbella.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="numeri">
+  <div class="wrap">
+    <div class="kick">ER GIOCO</div>
+    <div class="numeri-grid">
+      <h2 class="big">Tanta roba,<br>zero caricamenti.</h2>
+      <img class="suppli" src="img/suppli.webp" alt="Un supplì" loading="lazy" width="650" height="405">
+    </div>
+    <div class="contatori">
+      <div><b data-n="6">6</b><span>stelle de ricercato</span></div>
+      <div><b data-n="15">15</b><span>supplì nascosti</span></div>
+      <div><b data-n="3">3</b><span>capitoli de storia</span></div>
+      <div><b data-n="4">4</b><span>finali diversi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="telefonino">
+  <div class="wrap">
+    <div class="tel-grid">
+      <div class="tel-figure"><img class="p" src="img/peppa-carcio.webp" alt="Sora Peppa tira un calcio" loading="lazy" width="380" height="900"></div>
+      <div>
+        <div class="kick">FATTO PE' ER TELEFONINO</div>
+        <h2 class="big">Se gioca<br>in verticale.</h2>
+        <ul class="punti">
+          <li><i>📱</i><div><b>Er telefonino de Sora Peppa</b><span>Taxi, la machina tua portata dove stai, er ricettatore e er profilo criminale.</span></div></li>
+          <li><i>📻</i><div><b>Tre radio in machina</b><span>Torbella FM, Er Cupolone e Borgata Beat.</span></div></li>
+          <li><i>☕</i><div><b>Vita de tutti i giorni</b><span>Palestra, caffè ar bar, casa pe' riposà e l'armadio co' sei vestiti.</span></div></li>
+          <li><i>📴</i><div><b>Va pure senza internet</b><span>Comandi touch semplici, salvataggi solo sur telefono tuo.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="social">
+  <div class="wrap">
+    <img class="badge" src="img/logo.webp" alt="" loading="lazy" width="900" height="901">
+    <div class="kick">INSTAGRAM</div>
+    <h2 class="big">Seguice.</h2>
+    <p class="lead">Novità da Torbella, scene der gioco e Sora Peppa che nun se ferma mai.</p>
+    <div><a class="ig" href="https://www.instagram.com/torbellacity.game/" rel="noopener"><svg class="ig-logo" viewBox="190 190 820 820" aria-hidden="true">
+      <defs><linearGradient id="igG" x1="0.12" y1="0.18" x2="0.88" y2="0.86">
+        <stop offset="0" stop-color="#5146d9"/><stop offset=".36" stop-color="#b62aa8"/><stop offset=".6" stop-color="#f01e3e"/><stop offset=".8" stop-color="#fb8f50"/><stop offset="1" stop-color="#fec153"/></linearGradient></defs>
+      <rect x="191" y="191" width="818" height="818" rx="136" fill="url(#igG)"/>
+      <rect x="323" y="322" width="554" height="555" rx="120" fill="none" stroke="#fff" stroke-width="36"/>
+      <circle cx="600" cy="600" r="170" fill="none" stroke="#fff" stroke-width="40"/>
+      <circle cx="787" cy="414" r="31" fill="#fff"/></svg>@torbellacity.game</a></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <p>© Torbellamonaca · Daje Sora Pè!</p>
+  <p>'N'opera de fantasia pe' 'n pubblico adulto: violenza e guai in chiave comica.</p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(() => {
+'use strict';
+const QS = new URLSearchParams(location.search);
+const JUMP = QS.get('jump') ?? (QS.get('at') ? 'at' : null);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (JUMP !== null){ history.scrollRestoration = 'manual'; document.documentElement.classList.add('jump'); }
+window.__ready = false;
+
+/* ---------- disegni generati (deterministici) ---------- */
+function rng(seed){ let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const STAR = 'M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z';
+const starSVG = cls => `<svg viewBox="0 0 24 24" class="${cls || ''}" aria-hidden="true"><path d="${STAR}"/></svg>`;
+
+function finestre(r, x, y, w, h, cols, rows, lit){
+  let s = ''; const cw = w / cols, rh = h / rows;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++){
+    const on = r() < lit, c = on ? (r() < .5 ? '#ffb347' : '#ff7ac4') : '#1d1230';
+    s += `<rect x="${(x + i * cw + cw * .22).toFixed(1)}" y="${(y + j * rh + rh * .25).toFixed(1)}" width="${(cw * .56).toFixed(1)}" height="${(rh * .5).toFixed(1)}" fill="${c}" opacity="${on ? .9 : 1}"/>`;
+  }
+  return s;
+}
+// Torbella: torri e serpentoni
+function torbellaSVG(seed, lit){
+  const r = rng(seed), W = 1600, H = 520;
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">`;
+  // fila lontana
+  let x = -20; s += `<g fill="#1a0f2c">`;
+  while (x < W){ const w = 70 + r() * 90, h = 160 + r() * 140; s += `<rect x="${x}" y="${H - h}" width="${w}" height="${h}"/>`; x += w + 10; }
+  s += `</g>`;
+  // serpentone
+  s += `<rect x="80" y="${H - 170}" width="760" height="170" fill="#130a22"/>` + finestre(r, 80, H - 165, 760, 160, 30, 6, lit);
+  // torri
+  [[900, 300, 110], [1040, 360, 120], [1200, 330, 110], [1350, 280, 120], [20, 250, 100]].forEach(([tx, th, tw]) => {
+    s += `<rect x="${tx}" y="${H - th}" width="${tw}" height="${th}" fill="#110820"/>` + finestre(r, tx, H - th + 8, tw, th - 12, 5, Math.round(th / 26), lit);
+    s += `<rect x="${tx + tw / 2 - 2}" y="${H - th - 26}" width="4" height="26" fill="#110820"/><circle cx="${tx + tw / 2}" cy="${H - th - 28}" r="4" fill="#ff2a3c"/>`;
+  });
+  return s + `</svg>`;
+}
+// il Raccordo: guardrail e palazzoni lontani
+function raccordoSVG(seed){
+  const r = rng(seed), W = 1600, H = 500;
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#170c28">`;
+  let x = 0; while (x < W){ const w = 60 + r() * 120, h = 90 + r() * 200; s += `<rect x="${x}" y="${H - h}" width="${w}" height="${h}"/>`; x += w + 20 + r() * 40; }
+  s += `</g>`;
+  for (let i = 0; i < 9; i++){ const lx = 40 + i * 190; s += `<rect x="${lx}" y="${H - 260}" width="6" height="260" fill="#2a1a3e"/><rect x="${lx - 30}" y="${H - 262}" width="40" height="6" fill="#2a1a3e"/><circle cx="${lx - 26}" cy="${H - 254}" r="14" fill="#ffd9a0" opacity=".35"/>`; }
+  s += `<rect x="0" y="${H - 34}" width="${W}" height="10" fill="#4b4f5e"/>`;
+  for (let i = 0; i < 40; i++) s += `<rect x="${i * 42}" y="${H - 34}" width="5" height="34" fill="#4b4f5e"/>`;
+  return s + `</svg>`;
+}
+// Roma all'alba: Cupolone, Colosseo e torri
+function romaSVG(){
+  const W = 1600, H = 520; const r = rng(77);
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#2a0d3a">`;
+  s += `<path d="M150 ${H} L150 330 L470 330 L470 ${H} Z"/>`;
+  for (let i = 0; i < 8; i++) s += `<path d="M${168 + i * 38} 400 Q${181 + i * 38} 372 ${194 + i * 38} 400 L${194 + i * 38} 440 L${168 + i * 38} 440 Z" fill="#ffb347" opacity=".35"/>`;
+  s += `<path d="M1060 ${H} L1060 330 L1140 330 L1140 300 Q1160 180 1250 160 Q1340 180 1360 300 L1360 330 L1440 330 L1440 ${H} Z"/><rect x="1243" y="118" width="14" height="44"/><circle cx="1250" cy="112" r="9"/>`;
+  [[560, 230, 90], [680, 280, 100], [820, 250, 90], [1500, 220, 80]].forEach(([tx, th, tw]) => { s += `<rect x="${tx}" y="${H - th}" width="${tw}" height="${th}"/>` + finestre(r, tx, H - th + 8, tw, th - 12, 4, Math.round(th / 30), .25).replaceAll('#1d1230', '#2a0d3a'); });
+  s += `<rect x="0" y="${H - 60}" width="${W}" height="60"/>`;
+  return s + `</g></svg>`;
+}
+function astri(el, n, seed){ const r = rng(seed); let h = ''; for (let i = 0; i < n; i++){ const a = (.3 + r() * .7).toFixed(2), z = r() < .15 ? 3 : 2; h += `<i style="left:${(r() * 100).toFixed(2)}%;top:${(r() * 90).toFixed(2)}%;opacity:${a};width:${z}px;height:${z}px"></i>`; } el.innerHTML = h; }
+
+document.getElementById('cittaIntro').innerHTML = torbellaSVG(5, .3);
+document.getElementById('fondale1').innerHTML = raccordoSVG(9);
+document.getElementById('fondale2').innerHTML = torbellaSVG(21, .18);
+document.getElementById('roma').innerHTML = romaSVG();
+astri(document.getElementById('astriIntro'), 80, 3);
+astri(document.getElementById('astriAlba'), 90, 8);
+document.querySelectorAll('.tappa .num').forEach(n => { n.innerHTML = starSVG().repeat(+n.dataset.stelle); n.setAttribute('aria-label', n.dataset.stelle + ' stelle'); });
+
+/* ---------- readout: le stelle de ricercata ---------- */
+const stelleEl = document.getElementById('stelle'), ricTxt = document.getElementById('ricTxt');
+stelleEl.innerHTML = starSVG().repeat(6);
+const stelleSvg = [...stelleEl.children];
+let lastN = -1, lastL = '';
+function ricercata(n, label){
+  if (n !== lastN){ stelleSvg.forEach((s, i) => s.classList.toggle('on', i < n)); stelleEl.classList.toggle('max', n >= 6); lastN = n; }
+  if (label !== lastL){ ricTxt.textContent = label; lastL = label; }
+}
+ricercata(0, 'TUTTO TRANQUILLO');
+
+/* sezioni sotto il film */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); countUp(e.target); } }), { rootMargin:'0px 0px -12% 0px', threshold:.12 });
+document.querySelectorAll('.section').forEach(s => io.observe(s));
+function countUp(sec){
+  sec.querySelectorAll('[data-n]').forEach(b => {
+    const n = +b.dataset.n; if (RM || JUMP !== null || typeof gsap === 'undefined'){ b.textContent = n; return; }
+    const o = { v:0 }; gsap.to(o, { v:n, duration:1.6, ease:'power2.out', onUpdate:() => b.textContent = Math.round(o.v) });
+  });
+}
+
+if (RM){
+  document.documentElement.classList.add('rm');
+  document.querySelectorAll('.section').forEach(s => s.classList.add('in'));
+  ricercata(0, 'TORBELLAMONACA');
+  window.__ready = true;
+  return;
+}
+
+/* ---------- motore ---------- */
+gsap.registerPlugin(ScrollTrigger);
+let lenis = null;
+if (JUMP === null){
+  lenis = new Lenis({ lerp:.09, smoothWheel:true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return; e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : id, { duration:1.6 });
+  }));
+}
+
+/* apertura: il marchio entra */
+gsap.from('#logo img', { scale:.55, rotate:-8, opacity:0, duration:1.2, ease:'back.out(1.6)', delay:.1 });
+gsap.from('#motto span', { opacity:0, y:16, duration:1, ease:'power3.out', delay:.7 });
+gsap.to('#sireneIntro', { opacity:.35, duration:1.4, delay:.4 });
+
+/* ===== 1. SCENE FISSATE (prima tutte, poi gli effetti) ===== */
+
+// INTRO
+gsap.set('#peppaIntro', { yPercent:105 });
+gsap.set('#testimone', { xPercent:130, opacity:0 });
+gsap.set('#fumetto', { scale:0, transformOrigin:'80% 100%' });
+const tlIntro = gsap.timeline({ scrollTrigger:{ trigger:'#intro', pin:true, start:'top top', end:'+=240%', scrub:1,
+  onUpdate:s => ricercata(s.progress > .78 ? 1 : 0, s.progress > .78 ? "HANNO CHIAMATO ER 113" : 'TUTTO TRANQUILLO') } });
+tlIntro
+  .to('#logo', { yPercent:-70, scale:.7, opacity:0, ease:'none', duration:.3 }, 0)
+  .to('#motto', { yPercent:-200, opacity:0, ease:'none', duration:.2 }, 0)
+  .to('#cittaIntro', { scale:1.25, ease:'none', duration:.6 }, 0)
+  .to('#peppaIntro', { yPercent:0, ease:'power2.out', duration:.28 }, .22)
+  .fromTo('#beatPeppa', { opacity:0, y:30 }, { opacity:1, y:0, ease:'power2.out', duration:.16 }, .34)
+  .to('#beatPeppa', { opacity:0, y:-20, duration:.12 }, .62)
+  .to('#testimone', { xPercent:0, opacity:1, ease:'power2.out', duration:.16 }, .56)
+  .to('#fumetto', { scale:1, ease:'back.out(2)', duration:.1 }, .7)
+  .to('#sireneIntro', { opacity:1, duration:.12 }, .78)
+  .to({}, { duration:.12 });
+
+// LA FUGA
+const tappe = gsap.utils.toArray('.tappa');
+const FUGA = [ [2, 'ER RACCORDO'], [3, 'POSTI DE BLOCCO'], [4, "L'ELICOTTERO"] ];
+const runDist = () => (tappe.length - 1) * tappe[0].offsetWidth;
+const run = gsap.to('#track', { x:() => -runDist(), ease:'none',
+  scrollTrigger:{ trigger:'#fuga', pin:true, start:'top top', end:() => '+=' + runDist() * 1.15, scrub:1, invalidateOnRefresh:true,
+    snap:{ snapTo:1 / (tappe.length - 1), duration:{ min:.25, max:.7 }, delay:.12, ease:'power1.inOut' },
+    onUpdate:s => { const i = Math.min(FUGA.length - 1, Math.round(s.progress * (FUGA.length - 1))); ricercata(FUGA[i][0], FUGA[i][1]); } } });
+
+// STADIO
+gsap.set('#curvaGr', { xPercent:-120 }); gsap.set('#curvaBc', { xPercent:120 });
+gsap.set('#cordone', { yPercent:120 }); gsap.set('#peppaStadio', { yPercent:-160, rotate:-14, opacity:0 });
+const tlStadio = gsap.timeline({ scrollTrigger:{ trigger:'#stadio', pin:true, start:'top top', end:'+=230%', scrub:1,
+  onUpdate:s => ricercata(s.progress > .42 ? 5 : 4, s.progress > .42 ? 'ER DERBY' : 'VERSO LO STADIO') } });
+tlStadio
+  .to('#fumoGr', { opacity:1, duration:.2 }, 0).to('#fumoBc', { opacity:1, duration:.2 }, 0)
+  .to('#curvaGr', { xPercent:0, ease:'power2.out', duration:.24 }, .04)
+  .to('#curvaBc', { xPercent:0, ease:'power2.out', duration:.24 }, .04)
+  .to('#cordone', { yPercent:0, ease:'power3.out', duration:.18 }, .3)
+  .to('#sireneStadio', { opacity:.8, duration:.1 }, .4)
+  .fromTo('#beatStadio', { opacity:0, y:24 }, { opacity:1, y:0, duration:.14, ease:'power2.out' }, .44)
+  .to('#beatStadio', { opacity:0, y:-20, duration:.08 }, .56)
+  .to('#peppaStadio', { yPercent:0, rotate:0, opacity:1, ease:'power3.in', duration:.16 }, .6)
+  .fromTo('#beatStadio2', { opacity:0, y:24 }, { opacity:1, y:0, duration:.1, ease:'power2.out' }, .82)
+  .fromTo('#botto', { opacity:0, scale:.4 }, { opacity:1, scale:1.15, duration:.05, ease:'none' }, .76)
+  .to('#botto', { opacity:0, scale:1.5, duration:.1 }, .81)
+  .to('#curvaGr', { xPercent:-14, duration:.1 }, .77).to('#curvaBc', { xPercent:14, duration:.1 }, .77)
+  .to({}, { duration:.1 });
+
+// SEI STELLE e l'ALBA
+gsap.set('#peppaAlba', { yPercent:100 });
+const tlAlba = gsap.timeline({ scrollTrigger:{ trigger:'#alba', pin:true, start:'top top', end:'+=260%', scrub:1,
+  onUpdate:s => { const p = s.progress; ricercata(p < .5 ? 6 : 0, p < .5 ? 'ER BLINDATO' : p < .9 ? 'SEMINATI' : 'REGINA DE ROMA'); } } });
+tlAlba
+  .to('#sireneAlba', { opacity:1, duration:.06 }, 0)
+  .to('#blindato', { x:() => -(innerWidth * .7 + Math.min(innerWidth * .4, 600) * .15), ease:'power2.out', duration:.22 }, 0)
+  .fromTo('#beatSei', { opacity:0, y:24 }, { opacity:1, y:0, duration:.12, ease:'power2.out' }, .1)
+  .to('#beatSei', { opacity:0, y:-20, duration:.08 }, .36)
+  .to('#blindato', { x:() => -innerWidth * 1.6, opacity:0, ease:'power2.in', duration:.14 }, .4)
+  .to('#sireneAlba', { opacity:0, duration:.12 }, .44)
+  .to('#cieloAlba', { opacity:1, duration:.2, ease:'none' }, .46)
+  .to('#astriAlba', { opacity:0, duration:.14 }, .46)
+  .fromTo('#sole', { opacity:0, yPercent:60 }, { opacity:1, yPercent:0, duration:.22, ease:'none' }, .48)
+  .to('#peppaAlba', { yPercent:0, duration:.18, ease:'power3.out' }, .6)
+  .fromTo('#beatRegina', { opacity:0, y:24 }, { opacity:1, y:0, duration:.12, ease:'power2.out' }, .68)
+  .to({}, { duration:.1 })
+  .to('#velo', { opacity:1, duration:.1, ease:'none' });
+
+/* ===== 2. EFFETTI (dopo le scene fissate) ===== */
+tappe.forEach(t => {
+  t.querySelectorAll('[data-speed]').forEach(img => {
+    const k = () => innerWidth < 760 ? .5 : 1;
+    gsap.fromTo(img, { xPercent:() => +img.dataset.speed * k() }, { xPercent:() => -img.dataset.speed * k(), ease:'none',
+      scrollTrigger:{ trigger:t, containerAnimation:run, start:'left right', end:'right left', scrub:true } });
+  });
+  const f = t.querySelector('.fondale, .colosseo');
+  if (f) gsap.fromTo(f, { x:() => innerWidth * .06 }, { x:() => -innerWidth * .06, ease:'none',
+    scrollTrigger:{ trigger:t, containerAnimation:run, start:'left right', end:'right left', scrub:true } });
+  gsap.fromTo(t.querySelector('.testo'), { opacity:0, y:30 }, { opacity:1, y:0, ease:'power2.out',
+    scrollTrigger:{ trigger:t, containerAnimation:run, start:'left 70%', end:'left 25%', scrub:true } });
+});
+gsap.fromTo('#faro', { rotate:24 }, { rotate:-18, ease:'none', scrollTrigger:{ trigger:'.t3', containerAnimation:run, start:'left right', end:'left left', scrub:true } });
+ScrollTrigger.create({ trigger:'#scarica', start:'top 80%', onEnter:() => ricercata(0, 'DAJE SORA PÈ'), onLeaveBack:() => ricercata(0, 'REGINA DE ROMA') });
+
+/* ---------- contratto dev + misuratore di scatti ---------- */
+const imgs = [...document.images].map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = im.onerror = r; }));
+const decodifica = () => Promise.all([...document.images].filter(im => im.loading !== 'lazy').map(im => im.decode ? im.decode().catch(() => {}) : 0));
+Promise.race([Promise.all([document.fonts.ready, ...imgs]).then(decodifica), new Promise(r => setTimeout(r, 3500))]).then(() => {
+  ScrollTrigger.refresh();
+  if (JUMP !== null){
+    let y = +JUMP || 0;
+    if (JUMP === 'at'){
+      const [id, pr] = QS.get('at').split(':'), st = ScrollTrigger.getAll().find(s => s.pin && s.trigger.id === id);
+      y = st ? st.start + (+pr || 0) * (st.end - st.start) : (document.getElementById(id)?.offsetTop || 0);
+    }
+    window.scrollTo(0, y);
+    ScrollTrigger.update();
+    ScrollTrigger.getAll().forEach(st => { if (st.animation && st.vars.scrub) st.animation.progress(st.progress); });
+    gsap.globalTimeline.getChildren(false, true, false).forEach(tw => { if (!tw.scrollTrigger && tw.progress() < 1) tw.progress(1); });
+    document.querySelectorAll('.section').forEach(s => { const r = s.getBoundingClientRect(); if (r.top < innerHeight){ s.classList.add('in'); countUp(s); } });
+    requestAnimationFrame(() => requestAnimationFrame(() => { window.__ready = true; }));
+  } else window.__ready = true;
+});
+let lastT = 0, maxD = 0;
+(function meter(t){ if (lastT) maxD = Math.max(maxD, t - lastT); lastT = t; requestAnimationFrame(meter); })(0);
+setInterval(() => { window.__jankMax = maxD; maxD = 0; }, 2000);
+})();
+</script>
+</body>
+</html>
