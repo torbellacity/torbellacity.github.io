@@ -43,7 +43,11 @@ a{color:inherit}
 @keyframes stellaMax{0%,100%{fill:#ff6a78;filter:drop-shadow(0 0 8px var(--rosso))}50%{fill:#8fb4ff;filter:drop-shadow(0 0 8px var(--blu))}}
 .ricercata span{font-family:var(--disp);font-size:.66rem;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cta-mini{font-weight:800;font-size:.88rem;text-decoration:none;color:#fff;background:linear-gradient(180deg,#ff58b2,var(--magenta));padding:8px 18px;border-radius:999px;box-shadow:0 2px 18px #ff2d9b77;white-space:nowrap}
-@media(max-width:640px){.brand span{display:none}.ricercata{max-width:190px}}
+.azioni{display:flex;align-items:center;gap:10px;flex:none}
+.ig-mini{display:block;width:36px;height:36px;border-radius:10px;box-shadow:0 2px 16px rgba(182,42,168,.5);transition:transform .2s var(--ease-out)}
+.ig-mini svg{width:100%;height:100%;display:block}
+.ig-mini:hover{transform:translateY(-2px) scale(1.05)}
+@media(max-width:640px){.brand span{display:none}.ricercata{max-width:190px;min-width:0}.azioni{gap:8px}.ig-mini{width:32px;height:32px}.cta-mini{padding:7px 14px}}
 
 /* ---------- film: comuni ---------- */
 .scene{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--notte)}
@@ -305,7 +309,16 @@ footer p + p{margin-top:.4rem;opacity:.8}
     <div class="stelle" id="stelle"></div>
     <span id="ricTxt">TUTTO TRANQUILLO</span>
   </div>
-  <a class="cta-mini" href="#scarica">Scarica</a>
+  <div class="azioni">
+    <a class="ig-mini" href="https://www.instagram.com/torbellacity.game/" rel="noopener" aria-label="Torbellamonaca su Instagram"><svg viewBox="190 190 820 820" aria-hidden="true">
+      <defs><linearGradient id="igH" x1="0.12" y1="0.18" x2="0.88" y2="0.86">
+        <stop offset="0" stop-color="#5146d9"/><stop offset=".36" stop-color="#b62aa8"/><stop offset=".6" stop-color="#f01e3e"/><stop offset=".8" stop-color="#fb8f50"/><stop offset="1" stop-color="#fec153"/></linearGradient></defs>
+      <rect x="191" y="191" width="818" height="818" rx="136" fill="url(#igH)"/>
+      <rect x="323" y="322" width="554" height="555" rx="120" fill="none" stroke="#fff" stroke-width="36"/>
+      <circle cx="600" cy="600" r="170" fill="none" stroke="#fff" stroke-width="40"/>
+      <circle cx="787" cy="414" r="31" fill="#fff"/></svg></a>
+    <a class="cta-mini" href="#scarica">Scarica</a>
+  </div>
 </header>
 
 <main id="top">
