@@ -172,6 +172,10 @@ a{color:inherit}
 .telefoni img{width:min(250px,36vw);height:auto;border-radius:24px;border:3px solid #ff2d9baa;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(255,45,155,.22)}
 .telefoni img:first-child{transform:rotate(-4deg)}
 .telefoni img:last-child{transform:rotate(4deg) translateY(-14px)}
+.arriva{display:table;margin:1rem auto 0;padding:8px 20px;border-radius:999px;background:linear-gradient(180deg,#ff58b2,var(--magenta));color:#fff;text-decoration:none;text-align:center;line-height:1.25;box-shadow:0 4px 20px rgba(255,45,155,.45);transition:transform .2s var(--ease-out)}
+.arriva:hover{transform:translateY(-2px)}
+.arriva b{display:block;font-weight:800;font-size:1rem}
+.arriva span{display:block;font-weight:600;font-size:.82rem;opacity:.9}
 .play{position:relative;display:inline-block;margin-top:2.4rem;border-radius:18px;overflow:hidden;isolation:isolate;
   box-shadow:0 0 0 1px #ff2d9b88,0 10px 50px rgba(255,45,155,.45);transition:transform .25s var(--ease-out),box-shadow .25s;animation:bagliore 2.6s ease-in-out infinite}
 @keyframes bagliore{0%,100%{box-shadow:0 0 0 1px #ff2d9b88,0 10px 50px rgba(255,45,155,.4)}50%{box-shadow:0 0 0 1px #ff2d9b,0 12px 70px rgba(255,45,155,.65)}}
@@ -318,6 +322,7 @@ footer p + p{margin-top:.4rem;opacity:.8}
       <circle cx="600" cy="600" r="170" fill="none" stroke="#fff" stroke-width="40"/>
       <circle cx="787" cy="414" r="31" fill="#fff"/></svg></a>
     <a class="cta-mini" href="#scarica">Scarica</a>
+    <div data-rete></div>
   </div>
 </header>
 
@@ -422,6 +427,7 @@ footer p + p{margin-top:.4rem;opacity:.8}
     </div>
     <div>
       <a class="play" href="https://play.google.com/store/apps/details?id=it.torbellamonaca.game" rel="noopener"><img src="img/googleplay.png" alt="Scarica Torbellamonaca su Google Play" width="524" height="158"></a>
+      <a class="arriva" href="https://www.instagram.com/torbellacity.game/" rel="noopener"><b>Disponibile tra pochi giorni!</b><span>Segui @torbellacity.game pe' sapé quanno esce</span></a>
       <p class="gratis">Niente pubblicità, niente acquisti, niente account.</p>
     </div>
     <div class="presto" id="iphone"><em>IN ARRIVO</em><b>Torbellamonaca su iPhone</b><span>Prossimamente pure sull'App Store.</span></div>
@@ -719,5 +725,6 @@ let lastT = 0, maxD = 0;
 setInterval(() => { window.__jankMax = maxD; maxD = 0; }, 2000);
 })();
 </script>
+<script src="https://romemon.github.io/rete.js" defer></script>
 </body>
 </html>
